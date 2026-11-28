@@ -1,6 +1,6 @@
 # Multimodal Deep Learning for Solar Flare Forecasting
 
-MSc research project, National College of Ireland. The task is to forecast whether an M or X class solar flare will occur in the next 24 hours, using SWAN-SF magnetic time series and SDOBenchmark images.
+SAI SRINIVAS NAIDU
 
 ## Contents
 
