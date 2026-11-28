@@ -17,6 +17,33 @@ STEPS = ["12 h before", "5 h before", "1.5 h before", "10 min before"]
 FUS = "Fusion (CNN + LSTM, frozen)"
 THR = {FUS: 0.56, "CNN (images only)": 0.63, "LSTM (series only)": 0.88, "GRU (series only)": 0.42}
 
+PARAMETER_INFO = [
+    ('USFLUX', 'Total unsigned magnetic flux through the region: how much magnetic field it holds in total', 'Mx'),
+    ('TOTPOT', 'Total photospheric free magnetic energy: the energy stored in the twisted part of the field that a flare can release', 'erg/cm'),
+    ('R_VALUE', 'Magnetic flux next to the strong polarity inversion lines, where opposite polarities meet; a known flare precursor', 'Mx'),
+    ('TOTUSJH', 'Total unsigned current helicity: how twisted the field and its electric currents are', 'G2/m'),
+    ('TOTBSQ', 'Total magnitude of the Lorentz force', 'dyne'),
+    ('TOTUSJZ', 'Total unsigned vertical electric current', 'A'),
+    ('ABSNJZH', 'Absolute value of the net current helicity', 'G2/m'),
+    ('SAVNCPP', 'Sum of the absolute net current of each polarity', 'A'),
+    ('TOTFZ', 'Sum of the vertical (z) component of the Lorentz force', 'dyne'),
+    ('MEANPOT', 'Mean free magnetic energy density', 'erg/cm3'),
+    ('EPSZ', 'Vertical component of the Lorentz force, normalised', 'none'),
+    ('MEANSHR', 'Mean shear angle: how far the field is from a plain potential field', 'degrees'),
+    ('SHRGT45', 'Share of the area where the shear angle is above 45 degrees', 'percent'),
+    ('MEANGAM', 'Mean angle of the field from the vertical', 'degrees'),
+    ('MEANGBT', 'Mean gradient (steepness) of the total field', 'G/Mm'),
+    ('MEANGBZ', 'Mean gradient of the vertical field', 'G/Mm'),
+    ('MEANGBH', 'Mean gradient of the horizontal field', 'G/Mm'),
+    ('MEANJZH', 'Mean current helicity', 'G2/m'),
+    ('TOTFY', 'Sum of the y component of the Lorentz force', 'dyne'),
+    ('MEANJZD', 'Mean vertical current density', 'mA/m2'),
+    ('MEANALP', 'Mean twist parameter of the field', '1/Mm'),
+    ('TOTFX', 'Sum of the x component of the Lorentz force', 'dyne'),
+    ('EPSY', 'y component of the Lorentz force, normalised', 'none'),
+    ('EPSX', 'x component of the Lorentz force, normalised', 'none'),
+]
+
 st.set_page_config(page_title="Solar flare forecast", layout="wide")
 
 
@@ -45,6 +72,14 @@ def forecast(models, img_u8, seq, ch_mean, ch_std):
                 "CNN (images only)": torch.sigmoid(models["cnn"](img)).item(),
                 "LSTM (series only)": torch.sigmoid(models["lstm"](s)).item(),
                 "GRU (series only)": torch.sigmoid(models["gru"](s)).item()}
+
+
+def show_parameter_help():
+    with st.expander("What do these parameters mean?"):
+        st.markdown("The 24 values are SHARP parameters computed from the HMI magnetic field images of one active region "
+                    "(Bobra et al., 2014). Each is measured every 12 minutes. Strong, twisted and sheared fields that store a lot of "
+                    "energy make a large flare more likely.")
+        st.dataframe(pd.DataFrame(PARAMETER_INFO, columns=["Parameter", "Meaning", "Unit"]), hide_index=True, width="stretch")
 
 
 def plot_series(values, names, chosen):
@@ -125,6 +160,7 @@ with tab_live:
                                     key="live_plot")
             if chosen:
                 plot_series(Z, live.FEATURES, chosen)
+            show_parameter_help()
 
     with st.expander("Latest SDO images from NASA (full disk, for context only)"):
         if st.button("Load latest images"):
@@ -184,6 +220,7 @@ with tab_stored:
         chosen = st.multiselect("Parameters to plot", meta["features"], default=["USFLUX", "TOTPOT", "R_VALUE", "TOTUSJH"])
         if chosen:
             plot_series(seq, meta["features"], chosen)
+        show_parameter_help()
 
 with tab_results:
     st.subheader("Test results from the thesis (TSS is the main score)")
