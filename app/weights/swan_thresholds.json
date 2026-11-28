@@ -1,0 +1,33 @@
+{
+ "lstm": {
+  "threshold": 0.31,
+  "val_tss": 0.862,
+  "test_tss": 0.831,
+  "test_recall": 0.904,
+  "test_false_alarm": 0.073
+ },
+ "gru": {
+  "threshold": 0.38,
+  "val_tss": 0.862,
+  "test_tss": 0.843,
+  "test_recall": 0.928,
+  "test_false_alarm": 0.085
+ },
+ "lstm_live17": {
+  "threshold": 0.16,
+  "val_tss": 0.843,
+  "test_tss": 0.816,
+  "test_recall": 0.906,
+  "test_false_alarm": 0.09
+ },
+ "gru_live17": {
+  "threshold": 0.28,
+  "val_tss": 0.856,
+  "test_tss": 0.847,
+  "test_recall": 0.931,
+  "test_false_alarm": 0.085
+ },
+ "n_val": 51261,
+ "n_test": 75365,
+ "test_flares": 990
+}

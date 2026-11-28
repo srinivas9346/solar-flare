@@ -1,0 +1,14 @@
+model,runs,TSS,TSS_std,HSS,recall,precision,ROC_AUC
+Average of A1 and A2,1,0.689,,0.355,0.855,0.281,0.905
+Fusion CNN+LSTM (frozen branches),3,0.675,0.007,0.355,0.836,0.283,0.904
+A6 Random Forest (series only),1,0.651,,0.412,0.764,0.339,0.914
+Average of A7 and A5,1,0.646,,0.387,0.773,0.316,0.909
+A5 GRU (series only),1,0.636,,0.222,0.945,0.188,0.912
+Fusion CNN+LSTM (scratch),3,0.601,0.028,0.394,0.709,0.332,0.887
+A4 XGBoost (series only),1,0.586,,0.349,0.718,0.292,0.902
+A1 CNN (images only),1,0.583,,0.4,0.682,0.342,0.886
+Weighted average A1+A2+A4,1,0.578,,0.406,0.673,0.351,0.892
+Fusion CNN+LSTM (pretrained),3,0.552,0.079,0.346,0.676,0.296,0.88
+A8 XGBoost (image stats),1,0.541,,0.353,0.655,0.304,0.893
+A2 LSTM (series only),1,0.515,,0.354,0.618,0.312,0.897
+A7 ResNet-small (images only),1,0.493,,0.365,0.582,0.332,0.879
